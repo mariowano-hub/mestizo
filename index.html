@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mestizo Parrilla & Mar — Montería</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--brown:#3B1F0E;--cream:#F5EFE0;--cream2:#EDE3CC;--gold:#C9A96E;--gold2:#E8D5A3;--muted:#8A7060;--bg:#1C0E06;--card:#2A1A0E;--card2:#3A2515;--border:rgba(201,169,110,0.18);--serif:'Playfair Display',Georgia,serif;--sans:'Jost',sans-serif}
+html,body{background:var(--bg);color:var(--cream);font-family:var(--sans);font-weight:300;min-height:100vh;overflow-x:hidden}
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg)}
+
+.hero{background:linear-gradient(170deg,#0e0604 0%,#2a1206 50%,#1a0b04 100%);padding:52px 24px 32px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% 100%,rgba(201,169,110,0.15),transparent 65%)}
+.hero-name{font-family:var(--serif);font-size:34px;font-weight:700;color:var(--gold);letter-spacing:0.06em;position:relative;margin-bottom:4px}
+.hero-sub{font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold2);margin-bottom:16px;position:relative}
+.hero-divider{display:flex;align-items:center;gap:10px;margin:0 auto 16px;max-width:240px}
+.hero-divider-line{flex:1;height:1px;background:rgba(201,169,110,0.3)}
+.hero-divider-dot{width:5px;height:5px;background:var(--gold);border-radius:50%}
+.hero-city{font-size:12px;color:var(--muted);position:relative}
+
+.status-bar{background:var(--card);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#4CAF50;box-shadow:0 0 8px #4CAF50;display:inline-block;margin-right:7px}
+.status-dot.closed{background:#e53935;box-shadow:0 0 8px #e53935}
+.status-text{font-size:13px;font-weight:600}
+.status-hours{font-size:11px;color:var(--muted)}
+
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-bottom:1px solid var(--border)}
+.service{background:var(--card);padding:13px 6px;text-align:center;cursor:pointer;transition:background 0.2s}
+.service.active{background:rgba(201,169,110,0.1)}
+.service-icon{font-size:20px;margin-bottom:3px}
+.service-label{font-size:10px;color:var(--muted);font-weight:500;letter-spacing:0.05em}
+.service.active .service-label{color:var(--gold)}
+
+.cta-area{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.btn-order{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:var(--brown);border:none;border-radius:12px;padding:15px;font-family:var(--sans);font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;text-decoration:none;width:100%}
+.btn-order:hover{background:var(--gold2)}
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--card);color:var(--cream);border:1px solid var(--border);border-radius:12px;padding:13px;font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;text-decoration:none;width:100%}
+.btn-wa:hover{border-color:#25D366;color:#25D366}
+
+.address-card{margin:0 20px 18px;background:var(--card);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;border:1px solid var(--border);text-decoration:none;color:var(--cream);transition:border-color 0.2s}
+.address-card:hover{border-color:var(--gold)}
+.address-text{font-size:12px;line-height:1.7;color:var(--muted)}
+.address-text strong{font-size:13px;font-weight:600;color:var(--cream)}
+
+.tabs-wrap{background:var(--bg);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--border)}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 4px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font-family:var(--sans);font-size:11px;font-weight:500;padding:13px 14px;cursor:pointer;white-space:nowrap;transition:all 0.2s;letter-spacing:0.08em;text-transform:uppercase}
+.tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+
+.cat-section{display:none;padding:20px}
+.cat-section.active{display:block}
+.cat-title{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--gold);margin-bottom:4px}
+.cat-note{font-size:11px;color:var(--muted);margin-bottom:18px;font-style:italic}
+
+.dish{background:var(--card);border-radius:14px;padding:15px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border:1px solid var(--border);transition:border-color 0.2s}
+.dish:hover{border-color:rgba(201,169,110,0.4)}
+.dish-info{flex:1}
+.dish-name{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--cream);margin-bottom:5px;line-height:1.3}
+.dish-desc{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:8px}
+.dish-price{font-size:15px;font-weight:700;color:var(--gold)}
+.dish-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
+.dish-emoji{font-size:26px}
+.add-btn{background:var(--gold);border:none;border-radius:8px;color:var(--brown);font-size:18px;font-weight:700;width:30px;height:30px;cursor:pointer;transition:background 0.2s;display:flex;align-items:center;justify-content:center}
+.add-btn:hover{background:var(--gold2)}
+
+.subcat{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin:22px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+
+.simple-list{background:var(--card);border-radius:14px;border:1px solid var(--border);overflow:hidden;margin-bottom:10px}
+.simple-item{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border)}
+.simple-item:last-child{border-bottom:none}
+.simple-name{font-size:13px;font-weight:500;color:var(--cream)}
+.simple-right{display:flex;align-items:center;gap:10px}
+.simple-price{font-size:13px;font-weight:700;color:var(--gold);white-space:nowrap}
+
+.cart-bar{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gold);border-radius:14px;padding:14px 22px;display:none;align-items:center;justify-content:space-between;gap:14px;min-width:300px;max-width:440px;width:calc(100% - 40px);box-shadow:0 8px 32px rgba(201,169,110,0.35);z-index:100;cursor:pointer;transition:transform 0.2s}
+.cart-bar.show{display:flex}
+.cart-bar:hover{transform:translateX(-50%) scale(1.02)}
+.cart-count{background:rgba(58,37,21,0.3);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700;color:var(--brown)}
+.cart-label{font-size:14px;font-weight:700;color:var(--brown)}
+.cart-total{font-size:14px;font-weight:700;color:var(--brown)}
+
+.footer{background:var(--card);border-top:1px solid var(--border);padding:28px 20px;text-align:center;margin-bottom:80px}
+.footer-logo{font-family:var(--serif);font-size:20px;color:var(--gold);margin-bottom:8px}
+.footer-info{font-size:12px;color:var(--muted);line-height:2}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="hero">
+  <div class="hero-name">MESTIZO</div>
+  <div class="hero-sub">Parrilla &amp; Mar</div>
+  <div class="hero-divider"><div class="hero-divider-line"></div><div class="hero-divider-dot"></div><div class="hero-divider-line"></div></div>
+  <div class="hero-city">📍 Cll 78 #6-111, Barrio Sevilla 1, Montería – Córdoba</div>
+</div>
+
+<div class="status-bar">
+  <div><span class="status-dot" id="statusDot"></span><span class="status-text" id="statusText"></span></div>
+  <span class="status-hours">Lun – Dom · 12pm – 11pm</span>
+</div>
+
+<div class="services">
+  <div class="service active" onclick="setService(this)"><div class="service-icon">🍽️</div><div class="service-label">En el local</div></div>
+  <div class="service" onclick="setService(this)"><div class="service-icon">🛍️</div><div class="service-label">Para llevar</div></div>
+  <div class="service" onclick="setService(this)"><div class="service-icon">🛵</div><div class="service-label">A domicilio</div></div>
+</div>
+
+<div class="cta-area">
+  <a href="https://wa.me/573206163675?text=🔥 Hola Mestizo! Quiero hacer un pedido:" class="btn-order" target="_blank">🛒 Hacer un pedido por WhatsApp</a>
+  <a href="https://wa.me/573206163675" class="btn-wa" target="_blank"><span style="color:#25D366">💬</span> Reservas: 320 616 3675</a>
+</div>
+
+<a class="address-card" href="https://www.google.com/maps/search/?api=1&query=Calle+78+6-111+Barrio+Sevilla+Monteria+Cordoba" target="_blank">
+  <span style="font-size:24px">🗺️</span>
+  <div class="address-text"><strong>¿Cómo llegar?</strong><br>Cll 78 #6-111, Barrio Sevilla 1 — Montería, Córdoba</div>
+  <span style="color:var(--gold);font-size:16px;margin-left:auto">›</span>
+</a>
+
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab active" onclick="showCat('entradas',this)">Entradas</button>
+    <button class="tab" onclick="showCat('parrilla',this)">Parrilla</button>
+    <button class="tab" onclick="showCat('especiales',this)">Especiales</button>
+    <button class="tab" onclick="showCat('mar',this)">Del Mar</button>
+    <button class="tab" onclick="showCat('arroces',this)">Arroces</button>
+    <button class="tab" onclick="showCat('pastas',this)">Pastas</button>
+    <button class="tab" onclick="showCat('picadas',this)">Picadas</button>
+    <button class="tab" onclick="showCat('postres',this)">Postres</button>
+    <button class="tab" onclick="showCat('bebidas',this)">Bebidas</button>
+  </div>
+</div>
+
+<!-- ENTRADAS -->
+<div class="cat-section active" id="cat-entradas">
+  <div class="cat-title">Entradas</div><div class="cat-note">Para comenzar la experiencia</div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Cóctel de Camarón</div><div class="dish-desc">Camarones marinados en leche de tigre, salsa golf artesanal con toque picante y limón, cebolla morada, cilantro y chips de plátano verde.</div><div class="dish-price">$29.000</div></div><div class="dish-right"><div class="dish-emoji">🍤</div><button class="add-btn" onclick="addItem('Cóctel de Camarón',29000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Ceviche de Camarón</div><div class="dish-desc">Camarones frescos en cítricos y leche de tigre, cebolla morada, cilantro y chips de plátano verde.</div><div class="dish-price">$28.000</div></div><div class="dish-right"><div class="dish-emoji">🍋</div><button class="add-btn" onclick="addItem('Ceviche de Camarón',28000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Croquetas Samba</div><div class="dish-desc">Croquetas doradas rellenas de mariscos frescos, chips de plátano, salsa tártara y reducción de maracuyá.</div><div class="dish-price">$28.000</div></div><div class="dish-right"><div class="dish-emoji">🥘</div><button class="add-btn" onclick="addItem('Croquetas Samba',28000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Canastas Mestizas</div><div class="dish-desc">Patacones rellenos con ahogado, carne de res, pechuga desmechada y camarones en especias, leche de tigre y reducción de maracuyá.</div><div class="dish-price">$29.000</div></div><div class="dish-right"><div class="dish-emoji">🫓</div><button class="add-btn" onclick="addItem('Canastas Mestizas',29000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Ceviche de Chicharrón</div><div class="dish-desc">Chicharrón en leche de tigre, cebolla morada, maíz tierno, pimentón y cilantro, con chips de plátano verde.</div><div class="dish-price">$30.000</div></div><div class="dish-right"><div class="dish-emoji">🐷</div><button class="add-btn" onclick="addItem('Ceviche de Chicharrón',30000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Chicharrón Frito o al Barril</div><div class="dish-desc">Chicharrones crocantes con patacón y suero costeño.</div><div class="dish-price">$25.000</div></div><div class="dish-right"><div class="dish-emoji">🥓</div><button class="add-btn" onclick="addItem('Chicharrón',25000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Chorizo Artesanal de Cerdo</div><div class="dish-desc">Chorizo artesanal asado al carbón con patacón y suero costeño.</div><div class="dish-price">$22.000</div></div><div class="dish-right"><div class="dish-emoji">🌭</div><button class="add-btn" onclick="addItem('Chorizo Artesanal',22000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Sopa del Día</div><div class="dish-desc">Según disponibilidad del día.</div><div class="dish-price">$12.000</div></div><div class="dish-right"><div class="dish-emoji">🍲</div><button class="add-btn" onclick="addItem('Sopa del Día',12000)">+</button></div></div>
+</div>
+
+<!-- PARRILLA -->
+<div class="cat-section" id="cat-parrilla">
+  <div class="cat-title">Asados a la Parrilla</div><div class="cat-note">Al carbón con salsa especial, ensalada y guarnición a elección</div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Punta de Anca Res 300g</div><div class="dish-price">$49.000</div></div><div class="dish-right"><div class="dish-emoji">🥩</div><button class="add-btn" onclick="addItem('Punta de Anca',49000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Churrasco a la Parrilla 300g</div><div class="dish-price">$48.000</div></div><div class="dish-right"><div class="dish-emoji">🔥</div><button class="add-btn" onclick="addItem('Churrasco',48000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Lomo de Cerdo a la Parrilla 300g</div><div class="dish-price">$38.000</div></div><div class="dish-right"><div class="dish-emoji">🍖</div><button class="add-btn" onclick="addItem('Lomo de Cerdo',38000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Filete de Pollo a la Parrilla 300g</div><div class="dish-price">$35.000</div></div><div class="dish-right"><div class="dish-emoji">🍗</div><button class="add-btn" onclick="addItem('Filete de Pollo',35000)">+</button></div></div>
+  <div class="subcat">Guarniciones</div>
+  <div class="simple-list">
+    <div class="simple-item"><span class="simple-name">Patacón</span><div class="simple-right"><span class="simple-price">$6.000</span><button class="add-btn" onclick="addItem('Patacón',6000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Papas a la francesa</span><div class="simple-right"><span class="simple-price">$6.000</span><button class="add-btn" onclick="addItem('Papas francesa',6000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Cascos de papa</span><div class="simple-right"><span class="simple-price">$6.000</span><button class="add-btn" onclick="addItem('Cascos de papa',6000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Puré de papa</span><div class="simple-right"><span class="simple-price">$6.000</span><button class="add-btn" onclick="addItem('Puré de papa',6000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Arroz blanco</span><div class="simple-right"><span class="simple-price">$5.000</span><button class="add-btn" onclick="addItem('Arroz blanco',5000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Arroz de coco frito</span><div class="simple-right"><span class="simple-price">$5.000</span><button class="add-btn" onclick="addItem('Arroz de coco',5000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Adición de gratinado</span><div class="simple-right"><span class="simple-price">$7.000</span><button class="add-btn" onclick="addItem('Gratinado',7000)">+</button></div></div>
+  </div>
+</div>
+
+<!-- ESPECIALES -->
+<div class="cat-section" id="cat-especiales">
+  <div class="cat-title">Especiales Mestizos</div><div class="cat-note">Los platos más icónicos de la casa</div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Lomo de Res al Vino</div><div class="dish-desc">Medallones sellados y glaseados en reducción de vino tinto y finas hierbas, con pasta Alfredo o puré de papa y ensalada asiática balsámica.</div><div class="dish-price">$60.000</div></div><div class="dish-right"><div class="dish-emoji">🍷</div><button class="add-btn" onclick="addItem('Lomo al Vino',60000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Langostinos del Conquistador</div><div class="dish-desc">Langostinos en salsa blanca, gratinados con mozarela y parmesano, toque de chorizo español y pan de ajo a la parrilla.</div><div class="dish-price">$62.000</div></div><div class="dish-right"><div class="dish-emoji">🦐</div><button class="add-btn" onclick="addItem('Langostinos Conquistador',62000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Encocao Palenquero</div><div class="dish-desc">Camarones frescos en encocado de la casa, gratinados con mozarela y parmesano, arroz de coco y patacones.</div><div class="dish-price">$58.000</div></div><div class="dish-right"><div class="dish-emoji">🥥</div><button class="add-btn" onclick="addItem('Encocao Palenquero',58000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Pulpo al Ajillo</div><div class="dish-desc">Pulpo a la parrilla marinado en especias y ajillo, con papa casco y ensalada asiática balsámica.</div><div class="dish-price">$55.000</div></div><div class="dish-right"><div class="dish-emoji">🐙</div><button class="add-btn" onclick="addItem('Pulpo al Ajillo',55000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Costillas Ahumadas BBQ Corozo y Tamarindo</div><div class="dish-desc">Costillas de cerdo ahumadas en salsa BBQ artesanal de corozo y tamarindo, con guarnición a elección.</div><div class="dish-price">$50.000</div></div><div class="dish-right"><div class="dish-emoji">🍖</div><button class="add-btn" onclick="addItem('Costillas BBQ',50000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Mixto del Mar</div><div class="dish-desc">Media porción de cazuela de mariscos y media de arroz marinero — lo mejor de los dos mundos.</div><div class="dish-price">$57.000</div></div><div class="dish-right"><div class="dish-emoji">🌊</div><button class="add-btn" onclick="addItem('Mixto del Mar',57000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Milanesa de Pollo a la Parmigiana</div><div class="dish-desc">Apanada y gratinada con mozarela y parmesano, salsa pomodoro, pasta Alfredo y ensalada asiática.</div><div class="dish-price">$48.000</div></div><div class="dish-right"><div class="dish-emoji">🍗</div><button class="add-btn" onclick="addItem('Milanesa Parmigiana',48000)">+</button></div></div>
+</div>
+
+<!-- DEL MAR -->
+<div class="cat-section" id="cat-mar">
+  <div class="cat-title">Delicias del Mar</div>
+  <div class="subcat">Cazuelas • Con arroz de coco y patacón</div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Cazuela de Mariscos</div><div class="dish-price">$55.000</div></div><div class="dish-right"><div class="dish-emoji">🦞</div><button class="add-btn" onclick="addItem('Cazuela de Mariscos',55000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Cazuela de Camarón</div><div class="dish-price">$57.500</div></div><div class="dish-right"><div class="dish-emoji">🦐</div><button class="add-btn" onclick="addItem('Cazuela de Camarón',57500)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Cazuela de Langostinos</div><div class="dish-price">$60.000</div></div><div class="dish-right"><div class="dish-emoji">🦞</div><button class="add-btn" onclick="addItem('Cazuela de Langostinos',60000)">+</button></div></div>
+  <div class="simple-list" style="margin-bottom:14px"><div class="simple-item"><span class="simple-name">Adición cazuela gratinada</span><div class="simple-right"><span class="simple-price">$7.000</span><button class="add-btn" onclick="addItem('Cazuela gratinada',7000)">+</button></div></div></div>
+  <div class="subcat">Filetes</div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Filete de Robalo Asado</div><div class="dish-price">$54.000</div></div><div class="dish-right"><div class="dish-emoji">🐟</div><button class="add-btn" onclick="addItem('Robalo Asado',54000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Filete de Robalo al Ajillo</div><div class="dish-price">$56.000</div></div><div class="dish-right"><div class="dish-emoji">🐟</div><button class="add-btn" onclick="addItem('Robalo Ajillo',56000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Filete de Robalo a la Marinera</div><div class="dish-desc">En salsa marinera, con arroz de coco frito y patacones.</div><div class="dish-price">$65.000</div></div><div class="dish-right"><div class="dish-emoji">🐟</div><button class="add-btn" onclick="addItem('Robalo Marinera',65000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Filete de Salmón Asado</div><div class="dish-price">$58.000</div></div><div class="dish-right"><div class="dish-emoji">🍣</div><button class="add-btn" onclick="addItem('Salmón Asado',58000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Filete de Salmón al Ajillo</div><div class="dish-price">$60.000</div></div><div class="dish-right"><div class="dish-emoji">🍣</div><button class="add-btn" onclick="addItem('Salmón Ajillo',60000)">+</button></div></div>
+  <div class="subcat">Langostinos</div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Langostinos al Ajillo</div><div class="dish-desc">Salteados en ajillo de la casa, con ensalada asiática y guarnición.</div><div class="dish-price">$58.000</div></div><div class="dish-right"><div class="dish-emoji">🦐</div><button class="add-btn" onclick="addItem('Langostinos Ajillo',58000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Langostinos Apanados</div><div class="dish-desc">Con salsa tártara, reducción de maracuyá y guarnición.</div><div class="dish-price">$60.000</div></div><div class="dish-right"><div class="dish-emoji">🦐</div><button class="add-btn" onclick="addItem('Langostinos Apanados',60000)">+</button></div></div>
+  <div class="subcat">Pescado Típico Tradicional • Precio según gramaje</div>
+  <div class="simple-list">
+    <div class="simple-item"><span class="simple-name">Pargo / Sierra / Robalo / Tilapia Roja</span><div class="simple-right"><span class="simple-price">Consultar</span></div></div>
+    <div class="simple-item"><span class="simple-name">Adición guiso en zumo de coco</span><div class="simple-right"><span class="simple-price">$10.000</span><button class="add-btn" onclick="addItem('Guiso zumo coco',10000)">+</button></div></div>
+  </div>
+</div>
+
+<!-- ARROCES -->
+<div class="cat-section" id="cat-arroces">
+  <div class="cat-title">Arroces</div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Arroz de Mariscos</div><div class="dish-price">$48.000</div></div><div class="dish-right"><div class="dish-emoji">🍚</div><button class="add-btn" onclick="addItem('Arroz de Mariscos',48000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Arroz Cremoso</div><div class="dish-desc">Mariscos frescos en suave salsa cremosa, con patacón crocante.</div><div class="dish-price">$51.000</div></div><div class="dish-right"><div class="dish-emoji">🍚</div><button class="add-btn" onclick="addItem('Arroz Cremoso',51000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Arroz de Camarón</div><div class="dish-price">$50.000</div></div><div class="dish-right"><div class="dish-emoji">🦐</div><button class="add-btn" onclick="addItem('Arroz de Camarón',50000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Arroz de Langostinos</div><div class="dish-price">$55.000</div></div><div class="dish-right"><div class="dish-emoji">🦞</div><button class="add-btn" onclick="addItem('Arroz de Langostinos',55000)">+</button></div></div>
+</div>
+
+<!-- PASTAS -->
+<div class="cat-section" id="cat-pastas">
+  <div class="cat-title">Pastas</div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Pastas Carbonara</div><div class="dish-desc">Salsa carbonara, queso parmesano y panceta crocante.</div><div class="dish-price">$38.000</div></div><div class="dish-right"><div class="dish-emoji">🍝</div><button class="add-btn" onclick="addItem('Carbonara',38000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Pastas Alfredo con Pollo</div><div class="dish-desc">Salsa Alfredo, pollo a la parrilla, parmesano y orégano.</div><div class="dish-price">$41.000</div></div><div class="dish-right"><div class="dish-emoji">🍝</div><button class="add-btn" onclick="addItem('Alfredo con Pollo',41000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Pastas Marineras</div><div class="dish-desc">Vegetales, salsa marinera, parmesano y frutos del mar.</div><div class="dish-price">$43.000</div></div><div class="dish-right"><div class="dish-emoji">🌊</div><button class="add-btn" onclick="addItem('Pastas Marineras',43000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Fetuccini Imperial</div><div class="dish-desc">Fetuccini en salsa Alfredo con medallones de lomo a la parrilla.</div><div class="dish-price">$58.000</div></div><div class="dish-right"><div class="dish-emoji">👑</div><button class="add-btn" onclick="addItem('Fetuccini Imperial',58000)">+</button></div></div>
+</div>
+
+<!-- PICADAS -->
+<div class="cat-section" id="cat-picadas">
+  <div class="cat-title">Picadas</div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Picada Mulata</div><div class="dish-desc">Carne, pechuga y chorizo artesanal al carbón con salsa especial de la casa y patacón.</div><div class="dish-price">$45.000</div></div><div class="dish-right"><div class="dish-emoji">🍢</div><button class="add-btn" onclick="addItem('Picada Mulata',45000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Picada Mestiza</div><div class="dish-desc">Carne, pollo, chorizo, chicharrón de cerdo y pescado, camarones y aros de calamar apanados, con patacones y papas casco. ¡Para compartir!</div><div class="dish-price">$150.000</div></div><div class="dish-right"><div class="dish-emoji">🎉</div><button class="add-btn" onclick="addItem('Picada Mestiza',150000)">+</button></div></div>
+  <div class="subcat">Menú Infantil</div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Combo Infantil 1</div><div class="dish-desc">Dedos de pechuga apanada, papas a la francesa y jugo natural.</div><div class="dish-price">$26.000</div></div><div class="dish-right"><div class="dish-emoji">🧒</div><button class="add-btn" onclick="addItem('Combo Infantil 1',26000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Combo Infantil 2</div><div class="dish-desc">Planchita de cerdo, filete de pechuga o res, papas a la francesa y jugo natural.</div><div class="dish-price">$30.000</div></div><div class="dish-right"><div class="dish-emoji">🧒</div><button class="add-btn" onclick="addItem('Combo Infantil 2',30000)">+</button></div></div>
+</div>
+
+<!-- POSTRES -->
+<div class="cat-section" id="cat-postres">
+  <div class="cat-title">Postres</div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Brownie con Helado</div><div class="dish-desc">Brownie caliente, helado, salsa de chocolate y cereza.</div><div class="dish-price">$16.000</div></div><div class="dish-right"><div class="dish-emoji">🍫</div><button class="add-btn" onclick="addItem('Brownie con Helado',16000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Flan de Caramelo</div><div class="dish-price">$15.000</div></div><div class="dish-right"><div class="dish-emoji">🍮</div><button class="add-btn" onclick="addItem('Flan de Caramelo',15000)">+</button></div></div>
+  <div class="dish"><div class="dish-info"><div class="dish-name">Enyucado con Helado</div><div class="dish-price">$16.000</div></div><div class="dish-right"><div class="dish-emoji">🍨</div><button class="add-btn" onclick="addItem('Enyucado con Helado',16000)">+</button></div></div>
+</div>
+
+<!-- BEBIDAS -->
+<div class="cat-section" id="cat-bebidas">
+  <div class="cat-title">Bebidas</div>
+  <div class="subcat">Jugos Naturales</div>
+  <div class="simple-list">
+    <div class="simple-item"><span class="simple-name">Agua panela con limón</span><div class="simple-right"><span class="simple-price">$10.000</span><button class="add-btn" onclick="addItem('Agua panela',10000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Jugo de naranja / corozo / mandarina / maracuyá</span><div class="simple-right"><span class="simple-price">$10.000</span><button class="add-btn" onclick="addItem('Jugo natural',10000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Limonada</span><div class="simple-right"><span class="simple-price">$10.000</span><button class="add-btn" onclick="addItem('Limonada',10000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Limonada de cereza</span><div class="simple-right"><span class="simple-price">$12.000</span><button class="add-btn" onclick="addItem('Limonada cereza',12000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Limonada de coco</span><div class="simple-right"><span class="simple-price">$15.000</span><button class="add-btn" onclick="addItem('Limonada coco',15000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Limonada de coco y cereza</span><div class="simple-right"><span class="simple-price">$17.000</span><button class="add-btn" onclick="addItem('Limonada coco cereza',17000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Jarra jugo natural</span><div class="simple-right"><span class="simple-price">$38.000</span><button class="add-btn" onclick="addItem('Jarra jugo',38000)">+</button></div></div>
+  </div>
+  <div class="subcat">Sodas Italianas</div>
+  <div class="simple-list">
+    <div class="simple-item"><span class="simple-name">Mango biche / Cereza / Maracuyá / Manzana verde</span><div class="simple-right"><span class="simple-price">$16.000</span><button class="add-btn" onclick="addItem('Soda italiana',16000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Lyche</span><div class="simple-right"><span class="simple-price">$18.000</span><button class="add-btn" onclick="addItem('Soda Lyche',18000)">+</button></div></div>
+  </div>
+  <div class="subcat">Cocteles</div>
+  <div class="simple-list">
+    <div class="simple-item"><span class="simple-name">Margarita / Mojito / Mimosa</span><div class="simple-right"><span class="simple-price">$25.000</span><button class="add-btn" onclick="addItem('Coctel',25000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Copa Sangría</span><div class="simple-right"><span class="simple-price">$23.000</span><button class="add-btn" onclick="addItem('Copa Sangría',23000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Jarra Sangría</span><div class="simple-right"><span class="simple-price">$80.000</span><button class="add-btn" onclick="addItem('Jarra Sangría',80000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Copa Tinto de Verano</span><div class="simple-right"><span class="simple-price">$18.000</span><button class="add-btn" onclick="addItem('Copa Tinto Verano',18000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Jarra Tinto de Verano</span><div class="simple-right"><span class="simple-price">$75.000</span><button class="add-btn" onclick="addItem('Jarra Tinto Verano',75000)">+</button></div></div>
+  </div>
+  <div class="subcat">Cervezas</div>
+  <div class="simple-list">
+    <div class="simple-item"><span class="simple-name">Stella Artois</span><div class="simple-right"><span class="simple-price">$12.000</span><button class="add-btn" onclick="addItem('Stella Artois',12000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Club Colombia / Coronita</span><div class="simple-right"><span class="simple-price">$8.000</span><button class="add-btn" onclick="addItem('Club Colombia',8000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Heineken</span><div class="simple-right"><span class="simple-price">$7.000</span><button class="add-btn" onclick="addItem('Heineken',7000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Águila</span><div class="simple-right"><span class="simple-price">$6.000</span><button class="add-btn" onclick="addItem('Águila',6000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Costeñita</span><div class="simple-right"><span class="simple-price">$5.000</span><button class="add-btn" onclick="addItem('Costeñita',5000)">+</button></div></div>
+  </div>
+  <div class="subcat">Bebidas sin alcohol</div>
+  <div class="simple-list">
+    <div class="simple-item"><span class="simple-name">Coca Cola / Zero / Cola Roman / Cuatro / Postobón / Soda</span><div class="simple-right"><span class="simple-price">$6.000</span><button class="add-btn" onclick="addItem('Gaseosa',6000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Agua</span><div class="simple-right"><span class="simple-price">$5.000</span><button class="add-btn" onclick="addItem('Agua',5000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Michelado</span><div class="simple-right"><span class="simple-price">$3.000</span><button class="add-btn" onclick="addItem('Michelado',3000)">+</button></div></div>
+    <div class="simple-item"><span class="simple-name">Té Hatsu</span><div class="simple-right"><span class="simple-price">$8.000</span><button class="add-btn" onclick="addItem('Té Hatsu',8000)">+</button></div></div>
+  </div>
+  <div class="subcat">Licores</div>
+  <div class="simple-list">
+    <div class="simple-item"><span class="simple-name">Aguardiente Antioqueño 750ml</span><div class="simple-right"><span class="simple-price">$100.000</span></div></div>
+    <div class="simple-item"><span class="simple-name">Aguardiente Antioqueño 375ml</span><div class="simple-right"><span class="simple-price">$50.000</span></div></div>
+    <div class="simple-item"><span class="simple-name">Aguardiente Amarillo Manzanares 750ml</span><div class="simple-right"><span class="simple-price">$100.000</span></div></div>
+    <div class="simple-item"><span class="simple-name">Ron Medellín 8 Años 750ml</span><div class="simple-right"><span class="simple-price">$150.000</span></div></div>
+    <div class="simple-item"><span class="simple-name">Ron Medellín 8 Años 375ml</span><div class="simple-right"><span class="simple-price">$130.000</span></div></div>
+    <div class="simple-item"><span class="simple-name">Whisky Old Parr 750ml</span><div class="simple-right"><span class="simple-price">$260.000</span></div></div>
+    <div class="simple-item"><span class="simple-name">Whisky Sello Negro 750ml</span><div class="simple-right"><span class="simple-price">$270.000</span></div></div>
+    <div class="simple-item"><span class="simple-name">Whisky Buchanan's 750ml</span><div class="simple-right"><span class="simple-price">$290.000</span></div></div>
+    <div class="simple-item"><span class="simple-name">Vino de la casa / Copa de vino</span><div class="simple-right"><span class="simple-price">Consultar</span></div></div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-logo">MESTIZO Parrilla &amp; Mar</div>
+  <div class="footer-info">
+    <a href="https://instagram.com/mestizoparrillaymar" style="color:var(--gold);text-decoration:none">@mestizoparrillaymar</a><br>
+    Cll 78 #6-111, Barrio Sevilla 1 — Montería, Córdoba<br>
+    Reservas: <a href="https://wa.me/573206163675" style="color:var(--gold);text-decoration:none">320 616 3675</a>
+  </div>
+</div>
+
+<div class="cart-bar" id="cartBar" onclick="enviarPedido()">
+  <span class="cart-count" id="cartCount">0</span>
+  <span class="cart-label">Ver pedido →</span>
+  <span class="cart-total" id="cartTotal">$0</span>
+</div>
+
+<script>
+const h=new Date().getHours(),open=h>=12&&h<23;
+document.getElementById('statusDot').className='status-dot'+(open?'':' closed');
+document.getElementById('statusText').textContent=open?'Abierto ahora':'Cerrado';
+document.getElementById('statusText').style.color=open?'#4CAF50':'#e53935';
+function setService(el){document.querySelectorAll('.service').forEach(s=>s.classList.remove('active'));el.classList.add('active')}
+function showCat(id,btn){document.querySelectorAll('.cat-section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));document.getElementById('cat-'+id).classList.add('active');btn.classList.add('active')}
+let cart=[];
+function addItem(name,price){const ex=cart.find(i=>i.name===name);if(ex)ex.qty++;else cart.push({name,price,qty:1});updateCart()}
+function updateCart(){const total=cart.reduce((s,i)=>s+i.price*i.qty,0);const count=cart.reduce((s,i)=>s+i.qty,0);document.getElementById('cartCount').textContent=count;document.getElementById('cartTotal').textContent='$'+total.toLocaleString('es-CO');document.getElementById('cartBar').className='cart-bar'+(cart.length?' show':'')}
+function enviarPedido(){if(!cart.length)return;let msg='🔥 *Pedido - Mestizo Parrilla & Mar*\n\n';cart.forEach(i=>{msg+=`• ${i.name} x${i.qty} — $${(i.price*i.qty).toLocaleString('es-CO')}\n`});const total=cart.reduce((s,i)=>s+i.price*i.qty,0);msg+=`\n*Total: $${total.toLocaleString('es-CO')}*`;window.open('https://wa.me/573206163675?text='+encodeURIComponent(msg),'_blank')}
+</script>
+</body>
+</html>
